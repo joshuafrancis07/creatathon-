@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLERACK</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+        body{
+            background:#f5f5f5;
+            color:#222;
+        }
+        header{
+            background:#333;
+            padding:15px 0;
+            position:sticky;
+            top:0;
+            z-index:10;
+        }
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            width:90%;
+            margin:auto;
+            color:white;
+        }
+        .logo{
+            font-size:24px;
+            font-weight:bold;
+        }
+        .nav-links{
+            list-style:none;
+            display:flex;
+            gap:20px;
+        }
+        .nav-links a{
+            color:white;
+            text-decoration:none;
+            font-size:16px;
+        }
+        .cart{
+            background:black;
+            padding:8px 15px;
+            border-radius:20px;
+            font-size:14px;
+        }
+
+        
+        .hero{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            width:90%;
+            margin:40px auto;
+            gap:20px;
+        }
+        .hero-text{
+            max-width:50%;
+        }
+        .hero-text h1{
+            font-size:36px;
+            margin-bottom:10px;
+        }
+        .hero-text p{
+            font-size:18px;
+            color:#555;
+            margin-bottom:20px;
+        }
+        .btn{
+            background:#000;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            border-radius:25px;
+            cursor:pointer;
+        }
+        .hero-img img{
+            width:350px;
+            border-radius:15px;
+        }
+
+        .products{
+            width:90%;
+            margin:40px auto;
+        }
+        .products h2{
+            font-size:28px;
+            margin-bottom:20px;
+            text-align:center;
+        }
+        .product-grid{
+            display:grid;
+            grid-template-columns:repeat(4, 1fr);
+            gap:20px;
+        }
+        .product-card{
+            background:white;
+            padding:15px;
+            border-radius:12px;
+            text-align:center;
+            border:1px solid #ddd;
+            transition:.3s;
+        }
+        .product-card:hover{
+            transform:translateY(-5px);
+            box-shadow:0 4px 8px rgba(0,0,0,0.1);
+        }
+        .product-card img{
+            width:100%;
+            height:200px;
+            object-fit:cover;
+            border-radius:10px;
+            margin-bottom:10px;
+        }
+        .add-btn{
+            background:black;
+            color:white;
+            padding:8px 15px;
+            border:none;
+            border-radius:20px;
+            cursor:pointer;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">STYLERACK</div>
+            <ul class="nav-links">
+                <li><a href="#">NEW</a></li>
+                <li><a href="#">MEN</a></li>
+                <li><a href="#">WOMEN</a></li>
+                <li><a href="#">SALE</a></li>
+            </ul>
+            <div class="cart">CART <span id="cartCount">0</span></div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Clothes that feel as good as they look</h1>
+            <p>Comfortable and stylish everyday essentials.</p>
+            <button class="btn">SHOP NOW</button>
+        </div>
+        <div class="hero-img">
+            <img src="cloth.jpg">
+        </div>
+    </section>
+
+    <section class="products">
+        <h2>Latest Collection</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="hoddie.jpg">
+                <h3>Oversized Hoodie</h3>
+                <p>$75</p>
+                <button class="add-btn">Add to cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="cargo.jpg">
+                <h3>Cargo Pants</h3>
+                <p>$100</p>
+                <button class="add-btn">Add to cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="wetern tops.jpg">
+                <h3>Western Tops</h3>
+                <p>$67</p>
+                <button class="add-btn">Add to cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="cap.jpg">
+                <h3>Black Cap</h3>
+                <p>$39</p>
+                <button class="add-btn">Add to cart</button>
+            </div>
+        </div>
+    </section>
+
+    
+
+<script>
+    const cartCount = document.getElementById("cartCount");
+    const buttons = document.querySelectorAll(".add-btn");
+    let count = 0;
+
+    buttons.forEach(btn =>{
+        btn.addEventListener("click", () =>{
+            count++;
+            cartCount.textContent = count;
+        });
+    });
+</script>
+</body>
+</html>
